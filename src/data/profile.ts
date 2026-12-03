@@ -74,7 +74,7 @@ export const profile: Profile = {
 
   projects: [
     {
-      name: 'Preppy Plate (Meal Prep Agent App)',
+      name: 'Preppy Plate',
       year: '2026',
       description: 'A mobile app that turns fridge photos, receipts, budgets, and calorie/protein goals into priced weekly meal-prep plans',
       tech: ['React Native', 'Expo', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'OR-Tools', 'Claude API'],
