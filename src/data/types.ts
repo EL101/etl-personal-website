@@ -61,6 +61,13 @@ export interface Project {
   /** Describes the screenshot for screen readers; defaults to "<name> preview". */
   imageAlt?: string
   /**
+   * Several screenshots shown side by side, in place of `image`. Best for
+   * tall phone screenshots: crop off the status bar and use the same size for
+   * each, e.g. 600 px wide. On phones the row scrolls sideways. A plain
+   * string is shorthand for a screenshot with no alt text.
+   */
+  images?: (string | Photo)[]
+  /**
    * Optional icon (e.g. the project's favicon) that becomes the planet's
    * surface, cropped to a circle. Square images with the artwork centred work
    * best, e.g. "/projects/foo-icon.png".

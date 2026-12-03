@@ -163,7 +163,21 @@ export function SolarSystem({ projects }: { projects: Project[] }) {
                     aria-hidden={!isActive}
                     inert={!isActive}
                   >
-                    {p.image && (
+                    {p.images && p.images.length > 0 ? (
+                      <div className="project-gallery">
+                        {p.images.map((img, j) => {
+                          const { src, alt } = typeof img === 'string' ? { src: img, alt: undefined } : img
+                          return (
+                            <img
+                              key={src}
+                              src={src}
+                              alt={alt ?? `${p.name} screenshot ${j + 1}`}
+                              loading="lazy"
+                            />
+                          )
+                        })}
+                      </div>
+                    ) : p.image && (
                       <img
                         className="project-cover"
                         src={p.image}

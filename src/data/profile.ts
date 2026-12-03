@@ -74,6 +74,21 @@ export const profile: Profile = {
 
   projects: [
     {
+      name: 'Preppy Plate (Meal Prep Agent App)',
+      year: '2026',
+      description: 'A mobile app that turns fridge photos, receipts, budgets, and calorie/protein goals into priced weekly meal-prep plans',
+      tech: ['React Native', 'Expo', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'OR-Tools', 'Claude API'],
+      links: [
+        { label: 'Source', href: 'https://github.com/EL101/meal-prep-agent' },
+      ],
+      images: [
+        { src: '/projects/preppy_plate_kitchen.png', alt: 'Preppy Plate: choosing how to log what is in your kitchen' },
+        { src: '/projects/preppy_plate_week.png', alt: 'Preppy Plate: weekly meal plan with budget, calories and protein' },
+        { src: '/projects/preppy_plate_groceries.png', alt: 'Preppy Plate: priced grocery list under a $40 budget' },
+      ],
+      icon: '/projects/preppy_plate_icon.png'
+    },
+    {
       name: 'Trumpet Trainer',
       year: '2026',
       description: 'A practice app for trumpet players, with music generation and live feedback',

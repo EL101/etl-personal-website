@@ -758,6 +758,29 @@ p {
   background: #1a2450;
   margin-bottom: 4px;
 }
+/* Several phone screenshots in a sideways-scrolling strip. The card is too
+   narrow for three legible phone shots, so about two show at once and the
+   next one peeks in at the edge to hint that the strip scrolls. */
+.project-gallery {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 234, 246, 0.25) transparent;
+  padding-bottom: 6px;
+}
+.project-gallery img {
+  display: block;
+  flex: 0 0 44%;
+  min-width: 0;
+  height: auto;
+  scroll-snap-align: start;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #1a2450;
+}
 .project-meta {
   display: flex;
   align-items: center;
