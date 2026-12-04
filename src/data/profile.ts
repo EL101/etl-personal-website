@@ -147,6 +147,8 @@ export const profile: Profile = {
       title: 'Frameworks & Libraries',
       items: [
         { name: 'React', logo: '/skills/react.svg' },
+        { name: 'React Native', logo: '/skills/react.svg' },
+        { name: 'Expo', logo: '/skills/expo.svg' },
         { name: 'Node.js', logo: '/skills/nodejs.svg' },
         { name: 'Express', logo: '/skills/express.svg' },
         { name: 'FastAPI', logo: '/skills/fastapi.svg' },
@@ -158,6 +160,8 @@ export const profile: Profile = {
       title: 'Infrastructure & Tools',
       items: [
         { name: 'PostgreSQL', logo: '/skills/postgresql.svg' },
+        { name: 'Redis', logo: '/skills/redis.svg' },
+        { name: 'Firebase', logo: '/skills/firebase.svg' },
         { name: 'Temporal', logo: '/skills/temporal.svg' },
         { name: 'Docker', logo: '/skills/docker.svg' },
         { name: 'Linux', logo: '/skills/linux.svg' },
