@@ -3,8 +3,8 @@ import { Contact } from './components/Contact'
 import { Education } from './components/Education'
 import { Hero } from './components/Hero'
 import { Hobbies } from './components/Hobbies'
+import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
-import { SolarSystem } from './components/SolarSystem'
 import { profile } from './data/profile'
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
         <Education entries={profile.education} />
         <Constellation experiences={profile.experiences} nextUp={profile.nextUp} />
       </div>
-      <SolarSystem projects={profile.projects} />
+      <Projects projects={profile.projects} />
       <div className="container">
         <Skills groups={profile.skills} />
         <Hobbies items={profile.hobbies} />

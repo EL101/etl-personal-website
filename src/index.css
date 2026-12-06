@@ -595,221 +595,167 @@ p {
   color: var(--body);
 }
 
-/* ---------- Projects solar system ---------- */
+/* ---------- Projects: case files ---------- */
 
 .band {
   background: var(--bg-deep);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.projects-body {
-  display: flex;
-  flex-wrap: wrap;
+.cases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* One row per project: media on one side, writing on the other. */
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
   align-items: center;
-  gap: 32px;
+  padding: 56px 0;
 }
-.system {
-  flex: 1.6 1 520px;
-  min-width: 0;
-  position: relative;
+.case + .case {
+  border-top: 1px solid var(--line);
 }
-.system > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.case:first-child {
+  padding-top: 8px;
 }
-.sun {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: sun 6s ease-in-out infinite;
-  box-shadow:
-    0 0 0 10px rgba(245, 200, 107, 0.1),
-    0 0 64px 12px rgba(245, 200, 107, 0.35);
+.case:last-child {
+  padding-bottom: 0;
 }
-@keyframes sun {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 10px rgba(245, 200, 107, 0.1),
-      0 0 64px 12px rgba(245, 200, 107, 0.3);
-  }
-  50% {
-    box-shadow:
-      0 0 0 14px rgba(245, 200, 107, 0.07),
-      0 0 80px 18px rgba(245, 200, 107, 0.4);
-  }
+/* Every other row puts the media on the right. */
+.case--flip .case-media {
+  order: 2;
 }
-.planet-anchor {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-.planet-btn {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px;
-  background: none;
-  border: 0;
-  border-radius: 12px;
-  cursor: pointer;
-  color: var(--ink);
-  font-family: inherit;
-}
-.planet-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.planet {
-  position: relative;
-  display: block;
-  border-radius: 50%;
-  transition: box-shadow 0.2s ease;
-}
-.planet-moon {
-  position: absolute;
-  right: -14px;
-  top: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ink);
-}
-.planet-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border-radius: 50%;
-  border: 1.5px solid rgba(232, 234, 246, 0.7);
-  transform: translate(-50%, -50%) rotate(-16deg);
-}
-/* Project icon (e.g. favicon) as the planet's whole surface. Clipped in its own
-   layer so the planet's moon and ring, which sit outside it, aren't cut off. */
-.planet-icon {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  display: flex;
-}
-.planet-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.planet-label {
-  font-size: 13px;
-  white-space: nowrap;
+/* No screenshots: just the writing, centred in a readable column. */
+.case--text-only {
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
 }
 
-.project-card {
-  flex: 1 1 320px;
+.case-media {
   min-width: 0;
-  display: grid;
-  padding: 32px;
+  display: flex;
+  justify-content: center;
+}
+/* Natural shape, never cropped; tall images are capped and shrink to fit. */
+.case-cover {
+  display: block;
+  max-width: 100%;
+  max-height: 440px;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 234, 246, 0.18);
+  background: #1a2450;
+}
+/* Phone screenshots on a panel, the outer ones dropped a little. */
+.case-media--phones {
+  gap: 14px;
+  padding: 32px 24px;
   border-radius: 16px;
   background: var(--panel);
-  border: 1px solid rgba(232, 234, 246, 0.14);
+  border: 1px solid rgba(232, 234, 246, 0.1);
 }
-/* All panes share one cell; the hidden ones still hold the card at the
-   tallest project's height. Switching crossfades instead of resizing. */
-.project-pane {
-  grid-area: 1 / 1;
+.case-media--phones img {
+  display: block;
+  flex: 0 1 150px;
+  min-width: 0;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 234, 246, 0.18);
+  background: #1a2450;
+}
+.case-media--phones img:nth-child(odd):not(:only-child) {
+  margin-top: 24px;
+}
+
+.case-text {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.25s ease,
-    visibility 0s linear 0.25s;
+  align-items: flex-start;
+  gap: 16px;
 }
-.project-pane.is-active {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.35s ease 0.1s;
+.case-meta {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-/* Sized by the image itself: full card width, its own aspect ratio, never
-   cropped. Very tall images are capped and shrink to stay in proportion. */
-.project-cover {
-  display: block;
-  align-self: flex-start;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 420px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #1a2450;
-  margin-bottom: 4px;
-}
-/* Several phone screenshots in a sideways-scrolling strip. The card is too
-   narrow for three legible phone shots, so about two show at once and the
-   next one peeks in at the edge to hint that the strip scrolls. */
-.project-gallery {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 4px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(232, 234, 246, 0.25) transparent;
-  padding-bottom: 6px;
-}
-.project-gallery img {
-  display: block;
-  flex: 0 0 44%;
-  min-width: 0;
-  height: auto;
-  scroll-snap-align: start;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #1a2450;
-}
-.project-meta {
+.case-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  font-size: 44px;
+  line-height: 1;
 }
-.project-dot {
-  width: 12px;
-  height: 12px;
+.case-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
+  background: #ffffff;
+  object-fit: cover;
 }
-.project-card h3 {
-  font-size: 34px;
-  line-height: 1.1;
-}
-.project-copy {
-  font-size: 16px;
+.case-lede {
+  font-size: 17px;
   line-height: 1.6;
   color: var(--body);
 }
-.project-tech {
-  font-size: 13px;
-  color: var(--muted);
+.case-para {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #d4d8f0;
 }
-.project-links {
+.case-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.case-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.case-highlights {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #d4d8f0;
+}
+.case-tech {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.case-tech li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 234, 246, 0.22);
+  font-size: 13px;
+  color: #d4d8f0;
+}
+.case-links {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
+}
+.case-links a {
+  color: var(--accent);
+}
+.case-links a:hover {
+  color: #ffe2a3;
 }
 
 /* ---------- Skills ---------- */
@@ -1177,8 +1123,24 @@ p {
   }
   .cnode--left .ccard {
     text-align: left;
-  }  .system {
-    flex-basis: 100%;
+  }
+
+  /* Project rows stack: media first, then writing. */
+  .case,
+  .case--flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 44px 0;
+  }
+  .case--flip .case-media {
+    order: 0;
+  }
+  .case-title {
+    font-size: 36px;
+  }
+  .case-media--phones {
+    gap: 8px;
+    padding: 20px 12px;
   }
 
   .skill-row {
@@ -1199,9 +1161,6 @@ p {
     text-align: left;
     align-items: flex-start;
   }
-  .planet-label {
-    font-size: 11px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1214,15 +1173,10 @@ p {
   .cpl,
   .cdrift,
   .cpulse,
-  .cpulse2,
-  .sun {
+  .cpulse2 {
     animation: none;
   }
   .cpl {
     stroke-opacity: 0.5;
-  }
-  .project-pane,
-  .project-pane.is-active {
-    transition: none;
   }
 }

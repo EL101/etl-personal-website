@@ -5,8 +5,9 @@ import type { Profile } from './types'
  *
  * - Add an experience: push another object into `experiences` (most recent first).
  *   The constellation grows by one star and re-links itself.
- * - Add a project: push another object into `projects`.
- *   The solar system gains another orbit and planet.
+ * - Add a project: push another object into `projects`. Besides name and
+ *   description, it can take course, team, status, details (extra paragraphs),
+ *   highlights ("What I built" bullets) and learned; see `Project` in types.ts.
  *
  * Replace every [bracketed] placeholder with your own details.
  */
@@ -74,9 +75,36 @@ export const profile: Profile = {
 
   projects: [
     {
+      name: 'Roll Sound, Take 3',
+      team: 'Team of 3',
+      status: 'Cornell Frontier AI Evals Hackathon',
+      description: 'A benchmark that tests whether AI dubbing models can revise a voice take over 3 rounds of director notes while staying lip-synced to the original video',
+      details: [
+        'All 4 models we tested drifted 0.3s+ out of sync on 37–41 of every 54 takes, a failure that single-pass dubbing evals miss.',
+      ],
+      highlights: [
+        'The generation pipeline for 4 voice models: ElevenLabs v3 and v4, plus the open-source IndexTTS2 and Step-Audio-EditX running on Modal GPUs',
+        "Translating director notes into each model's own controls, since most of them can't take free-text direction",
+        'The project website',
+      ],
+      tech: ['Python', 'ElevenLabs API', 'Modal', 'PyTorch', 'librosa', 'SpeechBrain'],
+      links: [
+        { label: 'Website', href: 'https://roll-sound-benchmark.vercel.app'},
+        { label: 'Write-up', href: 'https://github.com/abhisomala/evals_hackaton/blob/main/writeup/README.md' },
+        { label: 'Source', href: 'https://github.com/abhisomala/evals_hackaton' },
+      ],
+      image: '/projects/roll_sound_pipeline.png',
+      imageAlt: 'Pipeline: an original clip goes through three rounds of literal and director notes, and every take is scored for lip-sync Lock and trait Retention, combined into one Directability Score',
+    },
+    {
       name: 'Preppy Plate',
-      year: '2026',
       description: 'A mobile app that turns fridge photos, receipts, budgets, and calorie/protein goals into priced weekly meal-prep plans',
+      highlights: [
+        'Claude-drafted recipes paired with an OR-Tools CP-SAT solver that sets portions under a hard budget and nutrition targets',
+        'A tool-calling Claude agent that looks up each ingredient in USDA FoodData Central, with every match verified in code',
+        'Fridge and receipt photo parsing with Claude, resolving receipt barcodes to package sizes via Open Food Facts and USDA',
+        'Grocery pricing from past receipts, the Kroger API and daily-refreshed BLS averages, scaled by a per-store factor',
+      ],
       tech: ['React Native', 'Expo', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'OR-Tools', 'Claude API'],
       links: [
         { label: 'Source', href: 'https://github.com/EL101/meal-prep-agent' },
@@ -90,9 +118,13 @@ export const profile: Profile = {
     },
     {
       name: 'Trumpet Trainer',
-      year: '2026',
-      description: 'A practice app for trumpet players, with music generation and live feedback',
-      tech: ['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Firebase'],
+      description: 'A full-stack practice platform that generates trumpet exercises on demand by type and difficulty, then scores you as you play',
+      highlights: [
+        'Mic-based scoring that transcribes your playing into notes and grades accuracy, rhythm, intonation and steadiness',
+        'A Web Audio practice player with lookahead scheduling for reliable playback, live tempo changes and seeking',
+        'Etude generation through the Claude API, with schema-constrained output, music-theory validation and usage quotas',
+      ],
+      tech: ['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Firebase', 'Claude API'],
       links: [
         { label: 'Live', href: 'https://trumpettrainer.vercel.app/' },
         { label: 'Source', href: 'https://github.com/EL101/trumpet-trainer' },
@@ -103,9 +135,15 @@ export const profile: Profile = {
     },
     {
       name: 'Critter World',
-      year: '2025',
-      description: 'A critter simulator built in CS 2112, built with 2 other people',
-      tech: ['Java', 'JavaFX', 'Spark', 'Gson'],
+      course: 'CS 2112',
+      team: 'Team of 3',
+      description: 'A live simulation of critters whose behavior is driven by programs written in a custom scripting language',
+      highlights: [
+        'A parser and interpreter for the 20+ construct scripting language',
+        'A program-mutation engine that diversifies generated critters and doubles as a fuzzer for finding interpreter bugs',
+        'A multithreaded REST server so several clients can edit the shared world at once, plus the JavaFX desktop interface',
+      ],
+      tech: ['Java', 'JavaFX', 'Spark', 'Gson', 'JUnit'],
       links: [
         {label: 'Demo', href: 'https://drive.google.com/file/d/1e_gTRRLz1gVjAqprA8WnM6X7f90X6SJe/view'},
         {label: 'Overview', href: 'https://github.com/EL101/critter-world-public'},
@@ -116,8 +154,15 @@ export const profile: Profile = {
     },
     {
       name: 'Doogle Gocs',
-      year: '2026',
-      description: 'An OCaml text editor built in CS 3110, built with 3 other people',
+      course: 'CS 3110',
+      team: 'Team of 4',
+      description: 'A rich-text editor written in OCaml with a GTK interface, supporting fonts, colours, highlighting, lists, copy and paste, and saving documents to disk',
+      highlights: [
+        'The piece table at the core of the editor: its interface and its insert, delete and range operations, built on a finger tree with a teammate',
+        'The controller layer the GUI calls into to insert, delete and restyle ranges of text',
+        'The backend for numbered, lettered and dashed lists, including turning a line into a list and toggling it back',
+        'Unit tests for the piece table and controller, with Bisect coverage reports',
+      ],
       tech: ['OCaml', 'LablGtk3'],
       links: [
         {label: 'Demo', href: 'https://www.youtube.com/watch?v=_j3ZDms2iPw'},

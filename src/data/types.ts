@@ -37,25 +37,28 @@ export interface ProjectLink {
   href: string
 }
 
-/** Optional look for a project's planet. Anything left out is picked automatically. */
-export interface PlanetStyle {
-  color?: string
-  /** Diameter in px. */
-  size?: number
-  moon?: boolean
-  ring?: boolean
-}
-
 export interface Project {
   name: string
   year?: string
+  /** Shown in the line above the name, e.g. 'CS 2112'. */
+  course?: string
+  /** Shown in the line above the name, e.g. 'Solo' or 'Team of 3'. */
+  team?: string
+  /** Shown in the line above the name, e.g. 'In progress' or 'Live'. */
+  status?: string
+  /** One or two sentences right under the name. */
   description: string
+  /** Optional extra paragraphs after the description, one string each. */
+  details?: string[]
+  /** Bullet points under a "What I built" label. */
+  highlights?: string[]
+  /** A short paragraph under a "What I learned" label. */
+  learned?: string
   tech: string[]
   links?: ProjectLink[]
   /**
-   * Optional sneak-peek screenshot shown at the top of the project card.
-   * Put it in `public/projects/` and reference it as "/projects/foo.png".
-   * Shown at 16:10 and cropped to fit, so a 1600×1000 (or similar) image works best.
+   * Optional screenshot shown beside the writing, at its own shape (never
+   * cropped). Put it in `public/projects/` and reference it as "/projects/foo.png".
    */
   image?: string
   /** Describes the screenshot for screen readers; defaults to "<name> preview". */
@@ -63,17 +66,16 @@ export interface Project {
   /**
    * Several screenshots shown side by side, in place of `image`. Best for
    * tall phone screenshots: crop off the status bar and use the same size for
-   * each, e.g. 600 px wide. On phones the row scrolls sideways. A plain
+   * each, e.g. 600 px wide. Up to three fit side by side. A plain
    * string is shorthand for a screenshot with no alt text.
    */
   images?: (string | Photo)[]
   /**
-   * Optional icon (e.g. the project's favicon) that becomes the planet's
-   * surface, cropped to a circle. Square images with the artwork centred work
-   * best, e.g. "/projects/foo-icon.png".
+   * Optional icon (e.g. the project's favicon) shown in a small circle beside
+   * the name. Square images with the artwork centred work best, e.g.
+   * "/projects/foo-icon.png".
    */
   icon?: string
-  planet?: PlanetStyle
 }
 
 export interface Skill {
@@ -134,7 +136,7 @@ export interface Profile {
   experiences: Experience[]
   /** Optional dashed "next" star at the end of the constellation. */
   nextUp?: string
-  /** Each one becomes a planet; the first is the innermost orbit. */
+  /** One row each, in this order; media and writing swap sides every row. */
   projects: Project[]
   skills: SkillGroup[]
   /** Hobbies and interests; the section is hidden when empty. */
